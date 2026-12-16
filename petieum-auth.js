@@ -23,6 +23,9 @@ style.textContent = `
 #petieum-logout-btn{border:1px solid #ddd;background:#f7f7f7;border-radius:9px;padding:11px 15px;width:100%;font-weight:600}
 #petieum-auth-close{position:absolute;top:15px;right:17px;border:none;background:none;font-size:23px;color:#444}
 #petieum-auth-status{font-size:12px;min-height:18px;color:#a12a22;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.social-icon{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-weight:900;font-size:12px;flex:0 0 22px}
+.social-icon.google{background:linear-gradient(135deg,#4285F4,#34A853);color:#fff}
+.social-icon.kakao{background:#191919;color:#FEE500}
 `;
 document.head.append(style);
 
@@ -31,7 +34,7 @@ overlay.id = 'petieum-auth-overlay';
 overlay.setAttribute('role', 'dialog');
 overlay.setAttribute('aria-modal', 'true');
 overlay.setAttribute('aria-label', '펫이음 계정 로그인');
-overlay.innerHTML = `<div id="petieum-auth-card"><button type="button" id="petieum-auth-close" aria-label="닫기">×</button><h2>펫이음에 오신 것을 환영합니다 🐾</h2><p id="petieum-auth-greeting">Google 또는 카카오 계정으로 로그인하세요.</p><div id="petieum-auth-signed-out"><button type="button" id="petieum-google-btn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 5.38 6.51 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.27 5.48-4.8 7.18l7.73 6C44.38 38.03 46.98 31.89 46.98 24.55z"/><path fill="#FBBC05" d="M10.53 28.59A14.41 14.41 0 019.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.2A23.85 23.85 0 000 24c0 3.86.92 7.5 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.92-2.13 15.89-5.8l-7.73-6C30.01 37.65 27.25 38.5 24 38.5c-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google 계정으로 로그인</button><button type="button" id="petieum-kakao-btn" aria-label="카카오 계정으로 로그인">💬 카카오 계정으로 로그인</button></div><div id="petieum-auth-signed-in" hidden><p id="petieum-user-identity"></p><button type="button" id="petieum-logout-btn">로그아웃</button></div><div id="petieum-auth-status" role="status" aria-live="polite"></div></div>`;
+overlay.innerHTML = `<div id="petieum-auth-card"><button type="button" id="petieum-auth-close" aria-label="닫기">×</button><h2>펫이음에 오신 것을 환영합니다 🐾</h2><p id="petieum-auth-greeting">Google 또는 카카오 계정으로 로그인하세요.</p><div id="petieum-auth-signed-out"><button type="button" id="petieum-google-btn"><span class="social-icon google" aria-hidden="true">G</span>Google 계정으로 로그인</button><button type="button" id="petieum-kakao-btn" aria-label="카카오 계정으로 로그인"><span class="social-icon kakao" aria-hidden="true">K</span>카카오 계정으로 로그인</button></div><div id="petieum-auth-signed-in" hidden><p id="petieum-user-identity"></p><button type="button" id="petieum-logout-btn">로그아웃</button></div><div id="petieum-auth-status" role="status" aria-live="polite"></div></div>`;
 const launcher = document.createElement('button');
 launcher.type = 'button';
 launcher.id = 'petieum-auth-launcher';
